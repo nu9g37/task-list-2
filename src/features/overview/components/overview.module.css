@@ -581,8 +581,7 @@
 }
 .contentGrid {
   display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 20px;
 }
 .taskPanel {
@@ -601,9 +600,6 @@
   color: var(--muted);
   background: var(--surface);
   border-radius: 12px;
-}
-.noUpcoming {
-  padding-top: 16px;
 }
 .loadState {
   padding-block: 32px;
@@ -630,11 +626,6 @@
 }
 .profileName {
   overflow-wrap: anywhere;
-}
-.upcomingCard h3 {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .taskPanelHeader {
   padding: 19px 22px 17px 24px;
@@ -828,111 +819,6 @@
 .completedRow > button {
   opacity: 0.6;
 }
-.focusColumn {
-  display: grid;
-  grid-template-rows: 238px 150px;
-  gap: 16px;
-}
-.focusCard {
-  background: var(--green);
-  border-radius: 16px;
-  color: white;
-  padding: 26px 24px 22px;
-}
-.focusLabel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #dcedc6;
-}
-.focusCard h2 {
-  margin: 18px 0 14px;
-  font-size: 26px;
-  line-height: 34px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-}
-.focusCard > p {
-  font-size: 12px;
-  color: #dcedc6;
-  margin: 0 0 14px;
-  line-height: 18px;
-}
-.progressTrack {
-  height: 5px;
-  background: var(--sidebar);
-  overflow: hidden;
-}
-.progressTrack > span {
-  display: block;
-  height: 100%;
-  background: var(--progress-color);
-  border-radius: inherit;
-}
-.focusCard .progressTrack {
-  height: 6px;
-  border-radius: 2px;
-  background: #558169;
-}
-.focusFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #dcedc6;
-  font-size: 12px;
-  margin-top: 14px;
-}
-.upcomingCard {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px 24px 20px;
-  min-width: 0;
-}
-.upcomingLabel {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-}
-.upcomingLabel > .dot {
-  background: var(--orange);
-}
-.upcomingLabel h2 {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-}
-.upcomingCard h3 {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  margin: 12px 0 8px;
-}
-.upcomingCard > p {
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--muted);
-  margin: 0 0 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.upcomingFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-}
-.upcomingFooter > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--orange);
-}
 
 @media (max-width: 1200px) {
   .sidebar {
@@ -951,10 +837,6 @@
   .greeting h1 {
     font-size: 28px;
   }
-  .contentGrid {
-    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
-    gap: 16px;
-  }
   .taskActions {
     gap: 16px;
   }
@@ -972,17 +854,6 @@
   }
 }
 @media (max-width: 1000px) {
-  .contentGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .focusColumn {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-  }
-  .focusCard,
-  .upcomingCard {
-    min-height: 220px;
-  }
   .greeting {
     align-items: flex-start;
     flex-direction: column;
@@ -1099,15 +970,6 @@
   }
   .taskRow > .iconButton {
     width: 14px;
-  }
-  .focusColumn {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .focusCard {
-    min-height: 238px;
-  }
-  .upcomingCard {
-    min-height: 150px;
   }
 }
 

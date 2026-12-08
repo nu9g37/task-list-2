@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useWorkspace } from "@/components/layout/workspace-layout";
 import { searchOverview } from "@/features/tasks/search";
 import { Icon } from "@/components/ui/icon";
-import { FocusPanel } from "./focus-panel";
 import { SummaryCards } from "./summary-cards";
 import { TaskList } from "./task-list";
 import { TaskForm } from "@/features/tasks/components/task-form";
@@ -155,7 +154,6 @@ export function OverviewScreen({
               onDeleteTask={setDeletingTask}
               onReorder={reorderTasks}
             />
-            <FocusPanel data={visibleData} />
           </div>
           {taskFormOpen && (
             <TaskForm
