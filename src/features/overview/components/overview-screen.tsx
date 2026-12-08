@@ -121,11 +121,9 @@ export function OverviewScreen({
                 {data.currentProject?.name ??
                   `${data.greeting}, ${data.user.name.trim().split(/\s+/)[0] || "there"}`}
               </h1>
-              <p>
-                {projectId
-                  ? "Plan, track, and move this project forward."
-                  : "Let’s make space for a productive day."}
-              </p>
+              {data.currentProject?.description?.trim() && (
+                <p>{data.currentProject.description}</p>
+              )}
             </div>
             <div className={styles.greetingActions}>
               <span className={styles.date}>

@@ -97,7 +97,6 @@ export function CalendarScreen({ initialData }: { initialData: OverviewData }) {
       <section className={styles.heading}>
         <div>
           <h1>Calendar</h1>
-          <p>A little planning goes a long way.</p>
         </div>
         <button
           type="button"
