@@ -7,6 +7,7 @@ import { useWorkspace } from "@/components/layout/workspace-layout";
 import { searchOverview } from "@/features/tasks/search";
 import { Icon } from "@/components/ui/icon";
 import { SummaryCards } from "./summary-cards";
+import { TaskDetail } from "./task-detail";
 import { TaskList } from "./task-list";
 import { TaskForm } from "@/features/tasks/components/task-form";
 import { DeleteTaskDialog } from "@/features/tasks/components/delete-task-dialog";
@@ -33,6 +34,7 @@ export function OverviewScreen({
   const [taskFormOpen, setTaskFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<ApiTask>();
   const [deletingTask, setDeletingTask] = useState<OverviewTask>();
+  const [selectedTaskId, setSelectedTaskId] = useState<string>();
 
   function createTask() {
     setEditingTask(undefined);
@@ -98,6 +100,14 @@ export function OverviewScreen({
   }
 
   const visibleData = searchOverview(data, search);
+  const selectedTask = visibleData.tasks.find(
+    (task) => task.id === selectedTaskId,
+  );
+  const selectedProjectColor = selectedTask?.source.projectId
+    ? data.projects.find(
+        (project) => project.id === selectedTask.source.projectId,
+      )?.color
+    : undefined;
 
   return (
     <>
@@ -141,17 +151,29 @@ export function OverviewScreen({
             </div>
           </section>
           <SummaryCards data={visibleData} />
-          <div className={styles.contentGrid}>
+          <div
+            className={`${styles.contentGrid} ${selectedTask ? styles.contentGridWithDetail : ""}`}
+          >
             <TaskList
               key={projectId ?? "overview"}
               tasks={visibleData.tasks}
+              selectedTaskId={selectedTaskId}
               searching={!!search.trim()}
+              onSelectTask={(task) => setSelectedTaskId(task.id)}
               onAddTask={createTask}
               onStatusChange={changeTaskStatus}
               onEditTask={editTask}
               onDeleteTask={setDeletingTask}
               onReorder={reorderTasks}
             />
+            {selectedTask && (
+              <TaskDetail
+                task={selectedTask}
+                projectColor={selectedProjectColor}
+                timezone={data.timezone}
+                onClose={() => setSelectedTaskId(undefined)}
+              />
+            )}
           </div>
           {taskFormOpen && (
             <TaskForm
@@ -168,11 +190,14 @@ export function OverviewScreen({
             <DeleteTaskDialog
               task={deletingTask}
               onClose={() => setDeletingTask(undefined)}
-              onDeleted={() =>
+              onDeleted={() => {
+                if (selectedTaskId === deletingTask.id) {
+                  setSelectedTaskId(undefined);
+                }
                 updateTasks((tasks) =>
                   tasks.filter((task) => task.id !== deletingTask.id),
-                )
-              }
+                );
+              }}
             />
           )}
         </>

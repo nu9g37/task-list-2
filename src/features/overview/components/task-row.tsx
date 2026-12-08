@@ -16,6 +16,8 @@ export function TaskRow({
   task,
   pending,
   checked,
+  selected = false,
+  onSelect,
   onToggle,
   onEdit,
   onDelete,
@@ -25,6 +27,8 @@ export function TaskRow({
   task: OverviewTask;
   pending: boolean;
   checked: boolean;
+  selected?: boolean;
+  onSelect?: (task: OverviewTask) => void;
   onToggle: (task: OverviewTask, checked: boolean) => void;
   onEdit: (task: OverviewTask) => void;
   onDelete: (task: OverviewTask) => void;
@@ -67,7 +71,27 @@ export function TaskRow({
   return (
     <li
       data-task-id={task.id}
-      className={`${styles.taskRow} ${reorderHandle ? styles.reorderableTask : ""} ${checked ? styles.completedRow : ""} ${orderClassName}`}
+      tabIndex={0}
+      aria-current={selected ? "true" : undefined}
+      className={`${styles.taskRow} ${reorderHandle ? styles.reorderableTask : ""} ${checked ? styles.completedRow : ""} ${selected ? styles.selectedRow : ""} ${orderClassName}`}
+      onClick={(event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest("button, input, [popover]")
+        ) {
+          return;
+        }
+        onSelect?.(task);
+      }}
+      onKeyDown={(event) => {
+        if (
+          event.target === event.currentTarget &&
+          (event.key === "Enter" || event.key === " ")
+        ) {
+          event.preventDefault();
+          onSelect?.(task);
+        }
+      }}
     >
       {reorderHandle}
       <input

@@ -13,7 +13,9 @@ import styles from "./overview.module.css";
 
 export function TaskList({
   tasks,
+  selectedTaskId,
   searching = false,
+  onSelectTask,
   onAddTask,
   onStatusChange,
   onEditTask,
@@ -21,7 +23,9 @@ export function TaskList({
   onReorder,
 }: {
   tasks: OverviewTask[];
+  selectedTaskId?: string;
   searching?: boolean;
+  onSelectTask?: (task: OverviewTask) => void;
   onAddTask: () => void;
   onStatusChange: (id: string, completed: boolean) => Promise<void>;
   onEditTask: (task: OverviewTask) => void;
@@ -329,6 +333,8 @@ export function TaskList({
               checked={
                 updating?.id === task.id ? updating.completed : task.completed
               }
+              selected={selectedTaskId === task.id}
+              onSelect={onSelectTask}
               onToggle={toggle}
               onEdit={onEditTask}
               onDelete={onDeleteTask}

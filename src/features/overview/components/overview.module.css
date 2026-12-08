@@ -582,14 +582,159 @@
 .contentGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
   margin-top: 20px;
 }
-.taskPanel {
+.contentGridWithDetail {
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+}
+.taskPanel,
+.taskDetailPanel {
   min-height: 404px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
+}
+.taskDetailPanel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+}
+.taskDetailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.taskDetailHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.taskDetailClose {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.taskDetailClose:hover {
+  background: var(--sidebar);
+  color: var(--foreground);
+}
+.taskDetailClose:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.taskDetailEyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.taskDetailStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sidebar);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.taskDetailStatusDone {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.taskDetailTitle {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.taskDetailMeta {
+  margin: 18px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+.taskDetailMetaRow {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.taskDetailMetaRow dt {
+  color: var(--muted);
+}
+.taskDetailMetaRow dd {
+  margin: 0;
+  min-width: 0;
+}
+.taskDetailProject,
+.taskDetailValue,
+.taskDetailMutedValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.taskDetailProject > svg,
+.taskDetailValue > svg,
+.taskDetailMutedValue > svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.taskDetailProject > span:last-child,
+.taskDetailValue > span {
+  overflow-wrap: anywhere;
+}
+.taskDetailMutedValue {
+  color: var(--muted);
+}
+.taskDetailSection {
+  margin-top: 16px;
+  min-width: 0;
+}
+.taskDetailSection h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.taskDetailDescription,
+.taskDetailEmptyDescription {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+.taskDetailDescription {
+  color: var(--foreground);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.taskDetailEmptyDescription {
+  color: var(--muted);
 }
 .tasks {
   max-height: 270px;
@@ -692,6 +837,25 @@
   align-items: center;
   gap: 12px;
   padding: 8px 24px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.taskRow:hover {
+  background: #f8faf9;
+}
+.taskRow:focus {
+  outline: none;
+}
+.taskRow:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.selectedRow,
+.selectedRow:hover {
+  background: #eef1ef;
+}
+.selectedRow .badge {
+  background: var(--surface);
 }
 .taskRow input {
   appearance: none;
@@ -837,6 +1001,12 @@
   .greeting h1 {
     font-size: 28px;
   }
+  .contentGrid {
+    gap: 16px;
+  }
+  .contentGridWithDetail {
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  }
   .taskActions {
     gap: 16px;
   }
@@ -854,6 +1024,9 @@
   }
 }
 @media (max-width: 1000px) {
+  .contentGridWithDetail {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .greeting {
     align-items: flex-start;
     flex-direction: column;
@@ -970,6 +1143,10 @@
   }
   .taskRow > .iconButton {
     width: 14px;
+  }
+  .taskDetailPanel {
+    min-height: 300px;
+    padding: 16px;
   }
 }
 
