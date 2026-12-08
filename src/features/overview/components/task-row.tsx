@@ -3,6 +3,15 @@ import { Icon } from "@/components/ui/icon";
 import type { OverviewTask } from "@/features/overview/data";
 import styles from "./overview.module.css";
 
+const MAX_TASK_TITLE_CHARS = 50;
+const ELLIPSIS = "...";
+
+function formatTaskTitle(title: string) {
+  const chars = Array.from(title);
+  if (chars.length <= MAX_TASK_TITLE_CHARS) return title;
+  return `${chars.slice(0, MAX_TASK_TITLE_CHARS - ELLIPSIS.length).join("")}${ELLIPSIS}`;
+}
+
 export function TaskRow({
   task,
   pending,
@@ -26,6 +35,7 @@ export function TaskRow({
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuOffset = useRef({ top: 0, left: 0 });
+  const displayTitle = formatTaskTitle(task.title);
   useEffect(() => {
     function followTask() {
       const menu = menuRef.current;
@@ -68,7 +78,9 @@ export function TaskRow({
         aria-label={`${checked ? "Reopen" : "Complete"} ${task.title}`}
       />
       <div className={styles.taskCopy}>
-        <p>{task.title}</p>
+        <p title={displayTitle !== task.title ? task.title : undefined}>
+          {displayTitle}
+        </p>
         <span>
           {task.project} · {task.detail}
         </span>

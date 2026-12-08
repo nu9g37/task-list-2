@@ -7,6 +7,15 @@ import { useWorkspace } from "@/components/layout/workspace-layout";
 import type { OverviewProject } from "@/features/overview/data";
 import styles from "@/features/overview/components/overview.module.css";
 
+const MAX_PROJECT_NAME_CHARS = 20;
+const ELLIPSIS = "...";
+
+function formatProjectName(name: string) {
+  const chars = Array.from(name);
+  if (chars.length <= MAX_PROJECT_NAME_CHARS) return name;
+  return `${chars.slice(0, MAX_PROJECT_NAME_CHARS - ELLIPSIS.length).join("")}${ELLIPSIS}`;
+}
+
 export function ProjectNavItem({
   project,
   active,
@@ -22,6 +31,7 @@ export function ProjectNavItem({
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const { editProject, deleteProject } = useWorkspace();
+  const displayName = formatProjectName(project.name);
   useEffect(() => {
     function hide() {
       menu.current?.hidePopover();
@@ -53,7 +63,12 @@ export function ProjectNavItem({
         }
       >
         <span className={styles.dot} style={{ background: project.color }} />
-        <span className={styles.projectNavName}>{project.name}</span>
+        <span
+          className={styles.projectNavName}
+          title={displayName !== project.name ? project.name : undefined}
+        >
+          {displayName}
+        </span>
       </Link>
       <span className={styles.projectNavActions}>
         <span className={styles.projectCount}>{project.tasks}</span>

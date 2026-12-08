@@ -59,7 +59,7 @@
   background: var(--green-soft);
 }
 .sidebar {
-  width: 244px;
+  width: 260px;
   height: 100%;
   min-height: 0;
   flex-shrink: 0;
