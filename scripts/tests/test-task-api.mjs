@@ -181,7 +181,7 @@ try {
   for (const body of [
     {},
     { title: " " },
-    { title: "x".repeat(201) },
+    { title: "x".repeat(151) },
     { title: "Valid", projectId: "" },
     { title: "Valid", status: "INVALID" },
     { title: "Valid", priority: null },
@@ -261,6 +261,7 @@ try {
   for (const body of [
     {},
     { title: null },
+    { title: "x".repeat(151) },
     { dueAt: "not a date" },
     { completedAt: null },
     { id: randomUUID() },
@@ -304,6 +305,11 @@ try {
   assert.equal(
     (await patch(task.id, { title: "Renamed", status: "DONE" })).completedAt,
     done.completedAt,
+  );
+  const maxTitle = "x".repeat(150);
+  assert.equal(
+    (await patch(task.id, { title: ` ${maxTitle} ` })).title,
+    maxTitle,
   );
   const reopened = await patch(task.id, { status: "TODO" });
   assert.equal(reopened.completedAt, null);

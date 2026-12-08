@@ -1,5 +1,7 @@
 import type { User } from "@/features/auth/models/user";
 
+export const MAX_PROJECT_NAME_LENGTH = 80;
+
 export interface Project {
   id: string;
   userId: User["id"];

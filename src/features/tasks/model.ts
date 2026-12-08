@@ -1,6 +1,8 @@
 import type { Project } from "@/features/projects/model";
 import type { User } from "@/features/auth/models/user";
 
+export const MAX_TASK_TITLE_LENGTH = 150;
+
 export const TASK_STATUSES = ["TODO", "DONE"] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
 

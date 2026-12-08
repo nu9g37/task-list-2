@@ -222,6 +222,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 .dayPanel {
   min-height: 444px;
@@ -278,6 +279,10 @@
   align-items: flex-start;
   line-height: 18px;
 }
+.dayTasks label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .dayTasks input {
   margin: 1px 0 0;
   width: 15px;
@@ -293,11 +298,13 @@
   font-size: 10px;
   line-height: 14px;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .nextCard {
   border-radius: 16px;
   padding: 20px 24px;
   min-height: 150px;
+  min-width: 0;
   color: white;
   background: var(--green);
 }
@@ -309,11 +316,17 @@
   margin: 8px 0 6px;
   font-size: 16px;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nextCard > p:not(.eyebrow) {
   color: #dcedc6;
   font-size: 12px;
   margin: 6px 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nextCard > span {
   display: flex;
@@ -338,6 +351,7 @@
   font-size: 12px;
   margin: 8px 0;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .empty {
   color: var(--muted);
@@ -414,7 +428,7 @@
   }
   .rightColumn {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .dayPanel {
     grid-row: span 2;

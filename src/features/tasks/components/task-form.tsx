@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/ui/icon";
 import { taskDateTime, taskDueAt } from "@/lib/timezone";
 import type { ApiTask, OverviewProject } from "@/features/overview/data";
+import { MAX_TASK_TITLE_LENGTH } from "@/features/tasks/model";
 import styles from "./task-form.module.css";
 
 interface TaskFormProps {
@@ -32,6 +33,7 @@ export function TaskForm({
   const savingRef = useRef(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [titleLength, setTitleLength] = useState(task?.title.length ?? 0);
   const localDue = task?.dueAt ? taskDateTime(task.dueAt, timezone) : null;
   const initialDate = task ? (localDue?.date ?? "") : (defaultDate ?? "");
   const initialTime = localDue?.time ?? "09:00";
@@ -48,6 +50,7 @@ export function TaskForm({
     if (savingRef.current) return;
     setError("");
     setHasDate(Boolean(initialDate));
+    setTitleLength(task?.title.length ?? 0);
     formRef.current?.reset();
     onClose();
   }
@@ -60,6 +63,12 @@ export function TaskForm({
     const title = String(values.get("title") ?? "").trim();
     if (!title) {
       setError("Please enter a task name.");
+      return;
+    }
+    if (title.length > MAX_TASK_TITLE_LENGTH) {
+      setError(
+        `Task name must be at most ${MAX_TASK_TITLE_LENGTH} characters.`,
+      );
       return;
     }
     const dueDate = String(values.get("dueDate") ?? "");
@@ -106,6 +115,7 @@ export function TaskForm({
       }
       const result: { task: ApiTask } = await response.json();
       formRef.current?.reset();
+      setTitleLength(0);
       onClose();
       onCreated(result.task);
     } catch {
@@ -148,6 +158,12 @@ export function TaskForm({
             <div className={styles.field}>
               <label htmlFor="task-title">
                 Task name <span>*</span>
+                <small
+                  aria-hidden="true"
+                  className={`${styles.counter} ${titleLength >= MAX_TASK_TITLE_LENGTH ? styles.counterLimit : ""}`}
+                >
+                  {titleLength}/{MAX_TASK_TITLE_LENGTH}
+                </small>
               </label>
               <input
                 id="task-title"
@@ -156,7 +172,8 @@ export function TaskForm({
                 defaultValue={task?.title}
                 placeholder="What needs to be done?"
                 required
-                maxLength={200}
+                maxLength={MAX_TASK_TITLE_LENGTH}
+                onChange={(event) => setTitleLength(event.target.value.length)}
                 autoFocus
               />
             </div>

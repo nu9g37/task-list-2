@@ -129,6 +129,7 @@ try {
   for (const body of [
     {},
     { name: " " },
+    { name: "x".repeat(81) },
     { name: "Valid", color: "red" },
     { name: "Valid", position: -1 },
     { name: "Valid", position: 2147483648 },
@@ -172,6 +173,7 @@ try {
     { archivedAt: null },
     { description: 123 },
     { name: null },
+    { name: "x".repeat(81) },
   ]) {
     status(
       await request(`/api/projects/${project.id}`, {
@@ -205,6 +207,14 @@ try {
   });
   status(restored, 200);
   assert.equal(restored.data.project.archivedAt, null);
+  const maxName = "x".repeat(80);
+  const maxNamed = await request(`/api/projects/${project.id}`, {
+    method: "PATCH",
+    cookie: owner.cookie,
+    body: { name: ` ${maxName} ` },
+  });
+  status(maxNamed, 200);
+  assert.equal(maxNamed.data.project.name, maxName);
   const concurrent = await Promise.all(
     ["First append", "Second append"].map((name) =>
       request("/api/projects", {

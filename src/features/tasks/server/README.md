@@ -27,7 +27,7 @@ POST/PATCH require `Content-Type: application/json`.
 
 Only `title` is required when creating. Defaults: `projectId`, `description`, `dueAt`
 and `completedAt` are null; `status` is `TODO`; `priority` is `MEDIUM`.
-`title` is trimmed and limited to 200 characters; `description` allows up to 10000.
+`title` is trimmed and limited to 150 characters; `description` allows up to 10000.
 `status`: `TODO`, `DONE`. `priority`: `LOW`, `MEDIUM`, `HIGH`.
 `positionOverview` and `positionProject` are optional non-negative PostgreSQL integers
 (maximum 2147483647). The old `position` field is no longer accepted.

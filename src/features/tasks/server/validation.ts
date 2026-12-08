@@ -1,4 +1,5 @@
 import {
+  MAX_TASK_TITLE_LENGTH,
   TASK_PRIORITIES,
   TASK_STATUSES,
   type TaskPriority,
@@ -105,9 +106,12 @@ export function parseTaskInput(
     if (
       typeof body.title !== "string" ||
       !body.title.trim() ||
-      body.title.trim().length > 200
+      body.title.trim().length > MAX_TASK_TITLE_LENGTH
     )
-      throw new ApiError(400, "title must contain 1–200 characters");
+      throw new ApiError(
+        400,
+        `title must contain 1–${MAX_TASK_TITLE_LENGTH} characters`,
+      );
     input.title = body.title.trim();
   }
   if (Object.hasOwn(body, "description")) {

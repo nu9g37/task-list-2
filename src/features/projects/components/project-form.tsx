@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ApiProject, OverviewProject } from "@/features/overview/data";
+import { MAX_PROJECT_NAME_LENGTH } from "@/features/projects/model";
 import { Icon } from "@/components/ui/icon";
 import styles from "@/features/tasks/components/task-form.module.css";
 import colorStyles from "./project-form.module.css";
@@ -26,6 +27,7 @@ export function ProjectForm({
   const dialog = useRef<HTMLDialogElement>(null);
   const savingRef = useRef(false);
   const [color, setColor] = useState<string>(project?.color ?? colors[0].value);
+  const [nameLength, setNameLength] = useState(project?.name.length ?? 0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -44,6 +46,12 @@ export function ProjectForm({
     const name = String(data.get("name") ?? "").trim();
     if (!name) {
       setError("Please enter a project name.");
+      return;
+    }
+    if (name.length > MAX_PROJECT_NAME_LENGTH) {
+      setError(
+        `Project name must be at most ${MAX_PROJECT_NAME_LENGTH} characters.`,
+      );
       return;
     }
     savingRef.current = true;
@@ -124,6 +132,12 @@ export function ProjectForm({
             <div className={styles.field}>
               <label htmlFor="project-name">
                 Project name <span>*</span>
+                <small
+                  aria-hidden="true"
+                  className={`${styles.counter} ${nameLength >= MAX_PROJECT_NAME_LENGTH ? styles.counterLimit : ""}`}
+                >
+                  {nameLength}/{MAX_PROJECT_NAME_LENGTH}
+                </small>
               </label>
               <input
                 id="project-name"
@@ -131,7 +145,8 @@ export function ProjectForm({
                 defaultValue={project?.name}
                 placeholder="Give your project a name"
                 required
-                maxLength={200}
+                maxLength={MAX_PROJECT_NAME_LENGTH}
+                onChange={(event) => setNameLength(event.target.value.length)}
                 autoFocus
               />
             </div>

@@ -404,10 +404,17 @@
   gap: 20px;
   font-size: 12px;
   white-space: nowrap;
+  min-width: 0;
 }
 .breadcrumb > span:first-child,
 .breadcrumb > svg {
   color: var(--muted);
+  flex-shrink: 0;
+}
+.breadcrumb > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 .headerActions {
   display: flex;
@@ -466,12 +473,16 @@
   margin-bottom: 30px;
   min-height: 66px;
 }
+.greeting > div:first-child {
+  min-width: 0;
+}
 .greeting h1 {
   margin: 0;
   font-size: 32px;
   line-height: 42px;
   letter-spacing: -0.7px;
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
 .greeting p {
   color: var(--muted);
@@ -784,6 +795,7 @@
   color: var(--muted);
   font-size: 11px;
   line-height: 17px;
+  overflow-wrap: anywhere;
 }
 .badge {
   justify-self: start;
@@ -876,6 +888,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 22px 24px 20px;
+  min-width: 0;
 }
 .upcomingLabel {
   display: flex;
@@ -903,6 +916,9 @@
   line-height: 18px;
   color: var(--muted);
   margin: 0 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .upcomingFooter {
   display: flex;
@@ -957,10 +973,10 @@
 }
 @media (max-width: 1000px) {
   .contentGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .focusColumn {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
   }
   .focusCard,
@@ -1085,7 +1101,7 @@
     width: 14px;
   }
   .focusColumn {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .focusCard {
     min-height: 238px;

@@ -1,3 +1,4 @@
+import { MAX_PROJECT_NAME_LENGTH } from "@/features/projects/model";
 import { ApiError } from "@/lib/api";
 
 export interface ProjectInput {
@@ -46,9 +47,12 @@ export function parseProjectInput(
     if (
       typeof body.name !== "string" ||
       !body.name.trim() ||
-      body.name.trim().length > 200
+      body.name.trim().length > MAX_PROJECT_NAME_LENGTH
     ) {
-      throw new ApiError(400, "name must contain 1–200 characters");
+      throw new ApiError(
+        400,
+        `name must contain 1–${MAX_PROJECT_NAME_LENGTH} characters`,
+      );
     }
     input.name = body.name.trim();
   }
